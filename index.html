@@ -327,7 +327,7 @@
     <div class="section-head">
       <span class="eyebrow">Teams &amp; Cities</span>
       <h2 class="section-title">常聊的一些团队</h2>
-      <p class="section-lead">按公司归类，写到具体团队、平时在做的方向和办公地点，目前整理到 18 家。想细聊哪条线，直接说就行。</p>
+      <p class="section-lead">按公司归类，写到具体团队、平时在做的方向和办公地点，目前整理到 18 家。点一下公司卡片，就能看到这家现在在招的岗位；想细聊哪条线，直接说就行。</p>
     </div>
 
     <button type="button" class="scribble-bar" id="scribbleBar" aria-label="换一句随手记">
@@ -346,7 +346,7 @@
     </div>
 
     <div class="teams-grid" id="teamsGrid">
-      <article class="team-card" data-city="hangzhou beijing">
+      <article class="team-card" data-city="hangzhou beijing" data-company-open="qwen" tabindex="0">
         <div class="team-head">
           <span class="team-index">01</span>
           <div class="team-id"><h3>阿里 · 千问 / 通义</h3><span class="team-city">杭州 · 北京</span></div>
@@ -356,9 +356,10 @@
           <li class="role-item"><span class="role-name">Qwen-VL · 看图答题</span><p>让模型看懂图片再回答、按指令处理图文。会问训练素材怎么配、效果怎么评，以及换个任务还成不成立。</p></li>
           <li class="role-item"><span class="role-name">智能体 / 代码方向</span><p>让模型自己调工具、跑长任务、写代码；关注打分从哪来、效果怎么闭环。</p></li>
         </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true"><span>看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="qwen"></span><span class="team-jobs-arrow">→</span></button>
       </article>
 
-      <article class="team-card" data-city="shenzhen beijing">
+      <article class="team-card" data-city="shenzhen beijing" data-company-open="hunyuan" tabindex="0">
         <div class="team-head">
           <span class="team-index">02</span>
           <div class="team-id"><h3>腾讯 · 混元</h3><span class="team-city">深圳 · 北京</span></div>
@@ -368,9 +369,10 @@
           <li class="role-item"><span class="role-name">基础模型调优 / 对齐</span><p>答案能自动判对错，就拿对错当打分；还有过程打分、以及用"扩散"方式生成文字的模型怎么调。会问调完通用能力掉多少、分数有没有被刷。</p></li>
           <li class="role-item"><span class="role-name">训练与推理工程</span><p>机器怎么分工、读懂问题和逐字输出两段分开算、算过的存起来、生成一千字花多少钱；聊的时候先问集群规模和改之前的水平。</p></li>
         </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true"><span>看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="hunyuan"></span><span class="team-jobs-arrow">→</span></button>
       </article>
 
-      <article class="team-card" data-city="beijing shanghai hangzhou shenzhen">
+      <article class="team-card" data-city="beijing shanghai hangzhou shenzhen" data-company-open="seed" tabindex="0">
         <div class="team-head">
           <span class="team-index">03</span>
           <div class="team-id"><h3>字节 · Seed</h3><span class="team-city">北京 · 上海 · 杭州 · 深圳</span></div>
@@ -380,9 +382,10 @@
           <li class="role-item"><span class="role-name">调优 / 智能体</span><p>按打分训练、代码与智能体方向、多个模型协作和自己迭代一类的长任务。</p></li>
           <li class="role-item"><span class="role-name">数据全链路</span><p>素材清洗去重、挑好的、按比例配，和数据团队配合紧密；这类岗位我会先问你负责的是哪一段。</p></li>
         </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true"><span>看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="seed"></span><span class="team-jobs-arrow">→</span></button>
       </article>
 
-      <article class="team-card" data-city="beijing">
+      <article class="team-card" data-city="beijing" data-company-open="zhipu" tabindex="0">
         <div class="team-head">
           <span class="team-index">04</span>
           <div class="team-id"><h3>智谱 · GLM</h3><span class="team-city">北京</span></div>
@@ -392,9 +395,10 @@
           <li class="role-item"><span class="role-name">多模态 / 智能体</span><p>看图答题与工具调用、长任务和智能体的效果怎么评；关注打分标准怎么设计。</p></li>
           <li class="role-item"><span class="role-name">CodeGeeX · 代码方向</span><p>写代码的模型怎么练、怎么评、实际用在哪些场景，工程和研究的边界比较模糊。</p></li>
         </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true"><span>看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="zhipu"></span><span class="team-jobs-arrow">→</span></button>
       </article>
 
-      <article class="team-card" data-city="beijing">
+      <article class="team-card" data-city="beijing" data-company-open="kuaishou" tabindex="0">
         <div class="team-head">
           <span class="team-index">05</span>
           <div class="team-id"><h3>快手 · 可灵 / Keye / KAT</h3><span class="team-city">北京</span></div>
@@ -404,9 +408,10 @@
           <li class="role-item"><span class="role-name">Keye · 看懂视频</span><p>让模型理解视频内容再回答，效果怎么评、和生成侧怎么互相借用，是常聊的问题。</p></li>
           <li class="role-item"><span class="role-name">KAT · 文本大模型</span><p>预训练与调优核心方向，会问这次涨分主要来自底子还是后面调的。</p></li>
         </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true"><span>看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="kuaishou"></span><span class="team-jobs-arrow">→</span></button>
       </article>
 
-      <article class="team-card" data-city="beijing">
+      <article class="team-card" data-city="beijing" data-company-open="longcat" tabindex="0">
         <div class="team-head">
           <span class="team-index">06</span>
           <div class="team-id"><h3>美团 · LongCat</h3><span class="team-city">北京</span></div>
@@ -415,9 +420,10 @@
           <li class="role-item"><span class="role-name">大模型预训练 / 基础模型</span><p>一次能读多长、模型太大怎么拆、数据怎么配，关注训练稳不稳、规模上去方法还成不成立。</p></li>
           <li class="role-item"><span class="role-name">调优 / 对齐</span><p>用"扩散"方式生成文字的模型怎么调、打分怎么设计、调完能力有没有回退。</p></li>
         </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true"><span>看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="longcat"></span><span class="team-jobs-arrow">→</span></button>
       </article>
 
-      <article class="team-card" data-city="shanghai beijing">
+      <article class="team-card" data-city="shanghai beijing" data-company-open="stepfun" tabindex="0">
         <div class="team-head">
           <span class="team-index">07</span>
           <div class="team-id"><h3>阶跃星辰 · Step</h3><span class="team-city">上海 · 北京</span></div>
@@ -427,9 +433,10 @@
           <li class="role-item"><span class="role-name">多模态 · 视频与图像</span><p>画面怎么生成、给参考图保持人物一致、长视频前后别跳；语音作为另一路顺带覆盖。</p></li>
           <li class="role-item"><span class="role-name">训练 / 推理工程</span><p>训练框架、推理和底层算子的提速，和基础模型属于同一套工程链路。</p></li>
         </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true"><span>看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="stepfun"></span><span class="team-jobs-arrow">→</span></button>
       </article>
 
-      <article class="team-card" data-city="hangzhou beijing shanghai">
+      <article class="team-card" data-city="hangzhou beijing shanghai" data-company-open="ant" tabindex="0">
         <div class="team-head">
           <span class="team-index">08</span>
           <div class="team-id"><h3>蚂蚁集团 · 百灵</h3><span class="team-city">杭州 · 北京 · 上海</span></div>
@@ -438,9 +445,10 @@
           <li class="role-item"><span class="role-name">行业场景调优</span><p>金融场景先用示范答案教一遍、再按偏好调，关注行业数据怎么配、通用能力怎么保住。</p></li>
           <li class="role-item"><span class="role-name">智能体 / 文字生成调优</span><p>按偏好打分的几类调优方法、打分怎么设计、效果怎么评。</p></li>
         </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true"><span>看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="ant"></span><span class="team-jobs-arrow">→</span></button>
       </article>
 
-      <article class="team-card" data-city="beijing">
+      <article class="team-card" data-city="beijing" data-company-open="baidu" tabindex="0">
         <div class="team-head">
           <span class="team-index">09</span>
           <div class="team-id"><h3>百度 · 文心</h3><span class="team-city">北京</span></div>
@@ -449,9 +457,10 @@
           <li class="role-item"><span class="role-name">基础模型与多模态</span><p>预训练、调优，以及看图答题与图像生成方向。</p></li>
           <li class="role-item"><span class="role-name">图像算法</span><p>图像生成与编辑、效果评测和实际业务；常见画像是偏 CV / 生成背景的研究员。</p></li>
         </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true"><span>看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="baidu"></span><span class="team-jobs-arrow">→</span></button>
       </article>
 
-      <article class="team-card" data-city="shanghai beijing">
+      <article class="team-card" data-city="shanghai beijing" data-company-open="minimax" tabindex="0">
         <div class="team-head">
           <span class="team-index">10</span>
           <div class="team-id"><h3>MiniMax</h3><span class="team-city">上海 · 北京</span></div>
@@ -460,9 +469,10 @@
           <li class="role-item"><span class="role-name">基础模型团队</span><p>预训练、调优与多模态整条链路；聊的时候会先看方法细节，而不是关键词。</p></li>
           <li class="role-item"><span class="role-name">推理与效率</span><p>一次能读多长、生成一千字花多少钱，会问改之前的水平和实际并发目标。</p></li>
         </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true"><span>看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="minimax"></span><span class="team-jobs-arrow">→</span></button>
       </article>
 
-      <article class="team-card" data-city="shanghai hangzhou beijing">
+      <article class="team-card" data-city="shanghai hangzhou beijing" data-company-open="xiaohongshu" tabindex="0">
         <div class="team-head">
           <span class="team-index">11</span>
           <div class="team-id"><h3>小红书 · Dots</h3><span class="team-city">上海 · 杭州 · 北京</span></div>
@@ -471,9 +481,10 @@
           <li class="role-item"><span class="role-name">Dots 基础模型</span><p>自研大模型的核心团队，从练底子到调答案整条链路都在做，这两年方向铺得比较快。</p></li>
           <li class="role-item"><span class="role-name">社区 / 搜索算法</span><p>主站的搜索、推荐，以及用大模型做搜索；跟真实流量贴得近，聊的时候会先问你负责哪一段。</p></li>
         </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true"><span>看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="xiaohongshu"></span><span class="team-jobs-arrow">→</span></button>
       </article>
 
-      <article class="team-card" data-city="shanghai beijing">
+      <article class="team-card" data-city="shanghai beijing" data-company-open="mihoyo" tabindex="0">
         <div class="team-head">
           <span class="team-index">12</span>
           <div class="team-id"><h3>米哈游 · anuttacon</h3><span class="team-city">上海 · 北京</span></div>
@@ -482,9 +493,10 @@
           <li class="role-item"><span class="role-name">前沿研究 · anuttacon</span><p>偏底层：训练数据怎么配、模型规模往上堆时效果怎么变，这类基础问题。</p></li>
           <li class="role-item"><span class="role-name">应用调优</span><p>把大模型能力落到游戏等具体场景里，会聊效果怎么验、上线之后怎么迭代。</p></li>
         </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true"><span>看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="mihoyo"></span><span class="team-jobs-arrow">→</span></button>
       </article>
 
-      <article class="team-card" data-city="beijing shanghai">
+      <article class="team-card" data-city="beijing shanghai" data-company-open="shopee" tabindex="0">
         <div class="team-head">
           <span class="team-index">13</span>
           <div class="team-id"><h3>Shopee</h3><span class="team-city">北京 · 上海</span></div>
@@ -493,9 +505,10 @@
           <li class="role-item"><span class="role-name">基础模型团队</span><p>练底子和调答案两条线，会问这次涨分主要来自哪一段。</p></li>
           <li class="role-item"><span class="role-name">应用与智能体</span><p>让模型自己调工具、跑长任务，以及把大模型接进具体业务里。</p></li>
         </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true"><span>看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="shopee"></span><span class="team-jobs-arrow">→</span></button>
       </article>
 
-      <article class="team-card" data-city="beijing shanghai">
+      <article class="team-card" data-city="beijing shanghai" data-company-open="jiukun" tabindex="0">
         <div class="team-head">
           <span class="team-index">14</span>
           <div class="team-id"><h3>九坤 · 至知</h3><span class="team-city">北京 · 上海</span></div>
@@ -504,9 +517,10 @@
           <li class="role-item"><span class="role-name">至知基座研究院</span><p>写代码、智能体、按打分训练这几条线；会先看方法细节，而不是关键词。</p></li>
           <li class="role-item"><span class="role-name">总部智能体团队</span><p>让模型自己调工具、看图答题，以及多模态智能体怎么评效果。</p></li>
         </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true"><span>看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="jiukun"></span><span class="team-jobs-arrow">→</span></button>
       </article>
 
-      <article class="team-card" data-city="shanghai">
+      <article class="team-card" data-city="shanghai" data-company-open="shengda" tabindex="0">
         <div class="team-head">
           <span class="team-index">15</span>
           <div class="team-id"><h3>盛大</h3><span class="team-city">上海</span></div>
@@ -515,9 +529,10 @@
           <li class="role-item"><span class="role-name">智能体算法</span><p>跟模型本身贴得比较紧，团队不大、方向比较集中。</p></li>
           <li class="role-item"><span class="role-name">我常问的</span><p>工具调用怎么闭环、一个长任务跑完最后靠什么判断做好了。</p></li>
         </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true"><span>看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="shengda"></span><span class="team-jobs-arrow">→</span></button>
       </article>
 
-      <article class="team-card" data-city="shanghai">
+      <article class="team-card" data-city="shanghai" data-company-open="bilibili" tabindex="0">
         <div class="team-head">
           <span class="team-index">16</span>
           <div class="team-id"><h3>B站 · 哔哩哔哩</h3><span class="team-city">上海</span></div>
@@ -526,9 +541,10 @@
           <li class="role-item"><span class="role-name">多模态与智能体</span><p>看图看视频、让模型自己调工具、用大模型做搜索，另外有自研的多模态基础模型。</p></li>
           <li class="role-item"><span class="role-name">我常问的</span><p>视频内容理解的效果怎么评，和生成侧能不能互相借用。</p></li>
         </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true"><span>看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="bilibili"></span><span class="team-jobs-arrow">→</span></button>
       </article>
 
-      <article class="team-card" data-city="shanghai">
+      <article class="team-card" data-city="shanghai" data-company-open="memorytensor" tabindex="0">
         <div class="team-head">
           <span class="team-index">17</span>
           <div class="team-id"><h3>记忆张量</h3><span class="team-city">上海</span></div>
@@ -537,9 +553,10 @@
           <li class="role-item"><span class="role-name">基础模型团队</span><p>练底子和调答案两条线，团队比较新，方向还在一点点铺开。</p></li>
           <li class="role-item"><span class="role-name">我常问的</span><p>数据怎么来、规模上去之后方法还成不成立。</p></li>
         </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true"><span>看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="memorytensor"></span><span class="team-jobs-arrow">→</span></button>
       </article>
 
-      <article class="team-card" data-city="beijing shanghai">
+      <article class="team-card" data-city="beijing shanghai" data-company-open="modelbest" tabindex="0">
         <div class="team-head">
           <span class="team-index">18</span>
           <div class="team-id"><h3>面壁智能</h3><span class="team-city">北京 · 上海</span></div>
@@ -548,10 +565,18 @@
           <li class="role-item"><span class="role-name">行业智能体</span><p>把模型接到具体行业业务里，偏落地的那一段。</p></li>
           <li class="role-item"><span class="role-name">小模型与工作台</span><p>模型怎么压小、在有限机器上跑得动，以及配套的工具链。</p></li>
         </ul>
+        <button type="button" class="team-jobs-btn" tabindex="-1" aria-hidden="true"><span>看看现在在招的岗位</span><span class="team-jobs-count" data-jobs-count="modelbest"></span><span class="team-jobs-arrow">→</span></button>
       </article>
     </div>
 
-    <p class="teams-note">按公开资料整理，写的是这些团队长期在做的方向和常见职位画像，不是实时招聘清单。具体岗位、层级、招几个人和办公地点，聊的时候按最新情况说；哪些是我在跟的项目，也只在一对一里讲。</p>
+    <button type="button" class="others-btn" id="othersBtn">
+      <span class="others-btn-icon" aria-hidden="true">✎</span>
+      <span>还有一些其他团队也在招人</span>
+      <span class="others-btn-count" id="othersCount"></span>
+      <span class="others-btn-arrow" aria-hidden="true">→</span>
+    </button>
+
+    <p class="teams-note">卡片里的方向画像按公开资料整理；在招岗位来自我自己维护的职位表，会定期更新，只放岗位名称、方向和地点，不放 JD 和薪资。具体层级、招几个人和最新进展，聊的时候按当时情况说；哪些是我在跟的项目，也只在一对一里讲。</p>
   </div>
 </section>
 
@@ -617,7 +642,7 @@
         <div class="principle"><span class="principle-mark">✓</span><strong>不外传</strong><p>一对一聊，不共享给第三方，不写进任何公开列表。</p></div>
       </div>
       <div class="privacy">
-        团队方向都来自公开资料，这里不是实时招聘清单；具体岗位、层级和人数，聊的时候按最新情况说。
+        团队方向都来自公开资料；页面上的在招岗位只放岗位名称、方向和地点，不放 JD、薪资和人数，具体进展聊的时候按当时情况说。
       </div>
       <div class="connect-links">
         公开资料：<a href="https://github.com/Nikoyyl21">GitHub 主页</a> ·
@@ -705,6 +730,29 @@
   </div>
 </div>
 
+<div class="jobs-modal" id="jobsModal" role="dialog" aria-modal="true" aria-labelledby="jobsTitle" aria-hidden="true">
+  <div class="jobs-backdrop" data-jobs-close></div>
+  <div class="jobs-card" tabindex="-1">
+    <button type="button" class="jobs-close" data-jobs-close aria-label="关闭">&times;</button>
+    <span class="jobs-eyebrow">OPEN ROLES · 在招岗位</span>
+    <h3 id="jobsTitle">在招岗位</h3>
+    <p class="jobs-lead" id="jobsLead">从职位表里挑出来的、现在还在招的岗位。</p>
+    <div class="jobs-search-wrap">
+      <input type="search" class="jobs-search" id="jobsSearch" placeholder="搜岗位、方向或城市" aria-label="搜索岗位" autocomplete="off">
+    </div>
+    <div class="jobs-meta"><span id="jobsMeta"></span><span class="jobs-updated" id="jobsUpdated"></span></div>
+    <div class="jobs-list" id="jobsList" aria-live="polite"></div>
+    <div class="jobs-foot">
+      <span>看到感兴趣的，加我微信说一句岗位名就行</span>
+      <div class="jobs-wechat-row">
+        <code class="wechat-id">Hello_le_0502</code>
+        <button type="button" class="copy-btn" data-copy="Hello_le_0502">复制微信号</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/jobs.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>
