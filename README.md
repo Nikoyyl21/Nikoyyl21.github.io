@@ -9,7 +9,7 @@
 | `index.html` | 整页内容，所有文案都在这里；文件开头是原创蜡笔涂鸦贴纸的 SVG `<symbol>` 定义 |
 | `assets/site.css` | 浅绿主题、蜡笔贴纸布局、深浅色适配、响应式布局 |
 | `assets/jobs.js` | 从飞书职位表生成的在招岗位数据（`window.JOBS_DATA`），由根目录 `sync_jobs.py` 生成，无需手工编辑 |
-| `assets/site.js` | 移动端导航、滚动淡入、微信号一键复制、微信弹窗、公司卡片→在招岗位弹窗、城市筛选（18 家）、随手记、右下角快捷面板、贴纸彩蛋 |
+| `assets/site.js` | 移动端导航、滚动淡入、微信号一键复制、微信弹窗、公司卡片→在招岗位弹窗、城市筛选（38 家）、随手记、右下角快捷面板、贴纸彩蛋 |
 | `assets/favicon.svg` | 站点图标（手绘笑脸小太阳） |
 | `EDIT-ME.md` | 改稿清单 |
 
@@ -40,7 +40,7 @@ git push origin main
 
 ## 合规红线
 
-1. 可以写公开可查的团队名称、长期研究方向和常驻城市；在招岗位只放岗位名称、城市、职级和方向标签，**不写 JD、HC（人数）、薪资、对接人、内部职位 ID 和合同情况**，也不把团队写成「合作客户」。数据由 `sync_jobs.py` 从职位表生成，同步脚本里已过滤关闭岗位、占位行、保密需求和内部文档链接。
+1. 可以写公开可查的团队名称、长期研究方向和常驻城市；在招岗位只放岗位名称、方向和地点，**不写职级、JD、HC（人数）、薪资、对接人、内部职位 ID、合同情况和内部优先级**，也不把团队写成「合作客户」。数据由 `sync_jobs.py` 从职位表生成，同步脚本里已过滤关闭岗位、占位行、保密需求和内部文档链接。
 2. 不写任何候选人信息，不用「人才库」这类词。
 3. 只写行业方向、公开论文和技术报告里的技术判断，正文尽量用白话。
 4. 署名只用 Nikoo，不出现中文姓名。
@@ -52,19 +52,19 @@ git push origin main
 
 | 交互 | 说明 |
 | :--- | :--- |
-| 城市筛选 | 18 张团队卡按 `data-city` 实时过滤，切换时卡片轻微弹入 |
+| 城市筛选 | 38 张团队卡按 `data-city` 实时过滤，切换时卡片轻微弹入 |
 | 在招岗位弹窗 | 点任意公司卡片展示该公司在招岗位，带搜索框；`?team=stepfun` 可直达，`?team=others` 看其他团队 |
 | 随手记 | 团队区标题下的手写便签，点一下轮换一句短句 |
 | 右下角随手逛逛 | 悬浮笑脸按钮，展开站内锚点、复制微信、看电话、回到顶部 |
 | 贴纸彩蛋 | 首屏太阳与小恐龙可点，弹出一句手写便签 |
 | 滚动淡入 | 区块进入视口时淡入；`prefers-reduced-motion` 或 JS 失效时内容直接显示 |
 
-GitHub 个人主页 README 不支持 JS 和自定义样式，互动部分只以 `<details>` 折叠呈现；里面给了 18 家公司的 `?team=xxx` 直达链接，点了会跳到落地页并自动展开岗位弹窗。团队清单在两个入口保持一致。
+GitHub 个人主页 README 不支持 JS 和自定义样式，互动部分只以 `<details>` 折叠呈现；里面给了 38 家公司的 `?team=xxx` 直达链接，点了会跳到落地页并自动展开岗位弹窗。团队清单在两个入口保持一致。
 
 ## 岗位数据同步
 
 职位表在飞书：`https://i8wy07vxs8.feishu.cn/base/RgvNbum2aa8SrlszeEWchF1fnrc?table=tblpwTULXgSBYQqn`。
 
-在工作区根目录跑 `python sync_jobs.py`，会用 `lark-cli` 重新导出全表、剔除关闭岗位、做公司名归一与清洗，再覆盖 `assets/jobs.js`；随后 `git add -A && git commit && git push origin main` 即可。加 `--check` 只打印统计不写文件。
+在工作区根目录跑 `python sync_jobs.py`，会用 `lark-cli` 重新导出全表、剔除关闭岗位与内部标注、做公司名归一与清洗，再覆盖 `assets/jobs.js`；**表里有新公司时，会自动按同一模板补一张团队卡片**，并同步城市筛选计数、README 公司清单与直达链接。随后 `git add -A && git commit && git push origin main` 即可。加 `--check` 只打印统计不写文件。
 
-公司名映射规则在 `sync_jobs.py` 的 `RULES`，与 `index.html` 中 `data-company-open` 的 18 个 id 一一对应，新增公司卡片时两处要一起改。
+公司名映射规则在 `sync_jobs.py` 的 `COMPANIES` / `RULES` / `EXACT_RULES`，与 `index.html` 中 `data-company-open` 的 38 个 id 一一对应。前 18 张卡的方向画像是人工写的，后面 20 张由脚本按同一模板生成；`index.html` 的 `TEAM-CARDS:END`、`README.md` / `preview.html` 的 `TEAM-LINKS` 与 `TEAM-LIST` 标记块都由脚本维护，别手工改这些块。

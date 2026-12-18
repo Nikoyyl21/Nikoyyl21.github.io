@@ -264,15 +264,13 @@ document.documentElement.classList.add('js-reveal');
   }
   function matches(j, q) {
     if (!q) return true;
-    var hay = [j.t, j.s, (j.c || []).join(' '), (j.l || []).join(' '), (j.g || []).join(' '), j.p || ''].join(' ').toLowerCase();
+    var hay = [j.t, j.s, (j.c || []).join(' '), (j.g || []).join(' ')].join(' ').toLowerCase();
     return hay.indexOf(q) !== -1;
   }
   function jobHtml(j) {
     var chips = [];
     (j.c || []).forEach(function (v) { chips.push('<span class="job-chip">' + esc(v) + '</span>'); });
-    (j.l || []).forEach(function (v) { chips.push('<span class="job-chip">' + esc(v) + '</span>'); });
     (j.g || []).forEach(function (v) { chips.push('<span class="job-chip job-chip--tag">' + esc(v) + '</span>'); });
-    if (j.p) chips.push('<span class="job-chip job-chip--prio">' + esc(j.p) + '</span>');
     if (current.grouped && j.s) chips.push('<span class="job-chip job-chip--team">' + esc(j.s) + '</span>');
     return '<div class="job-item"><span class="job-title">' + esc(j.t) + '</span>' +
       (chips.length ? '<div class="job-chips">' + chips.join('') + '</div>' : '') + '</div>';
@@ -321,7 +319,7 @@ document.documentElement.classList.add('js-reveal');
       current.grouped = false;
       current.jobs = block.jobs || [];
       titleEl.textContent = block.name;
-      leadEl.textContent = '下面这些是这家现在还开着的岗位，只放岗位名、方向、城市和层级，细节聊的时候说。';
+      leadEl.textContent = '下面这些是这家现在还开着的岗位，只放岗位名、方向和地点，细节聊的时候说。';
     }
     updatedEl.textContent = '更新于 ' + (data.updated || '');
     render();
@@ -343,9 +341,15 @@ document.documentElement.classList.add('js-reveal');
     if (block && block.jobs && block.jobs.length) el.textContent = String(block.jobs.length);
   });
   var othersCount = document.getElementById('othersCount');
+  var othersBtn = document.getElementById('othersBtn');
+  var extraCount = (data.others || []).reduce(function (n, g) { return n + g.jobs.length; }, 0);
   if (othersCount) {
-    othersCount.textContent = (data.others || []).length + ' 家 · ' +
-      (data.others || []).reduce(function (n, g) { return n + g.jobs.length; }, 0) + ' 个岗位';
+    othersCount.textContent = (data.others || []).length + ' 家 · ' + extraCount + ' 个岗位';
+  }
+  /* 公司都已补进团队地图时，不再显示「其他团队」入口；以后表里冒出新公司会自动露出 */
+  if (othersBtn) {
+    if (!extraCount) othersBtn.style.display = 'none';
+    else othersBtn.addEventListener('click', function () { open('__others__'); });
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-company-open]'), function (el) {
@@ -357,8 +361,6 @@ document.documentElement.classList.add('js-reveal');
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(el.getAttribute('data-company-open')); }
     });
   });
-  var othersBtn = document.getElementById('othersBtn');
-  if (othersBtn) othersBtn.addEventListener('click', function () { open('__others__'); });
   Array.prototype.forEach.call(modal.querySelectorAll('[data-jobs-close]'), function (el) {
     el.addEventListener('click', close);
   });
